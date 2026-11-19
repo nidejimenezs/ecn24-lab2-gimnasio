@@ -1,0 +1,52 @@
+@let disponibles = clase().cupoMaximo - clase().inscritos;
+@let ocupacion = clase().cupoMaximo > 0 ? (clase().inscritos / clase().cupoMaximo * 100) : 0;
+@let estaLlena = clase().inscritos >= clase().cupoMaximo;
+@let colorBarra = ocupacion >= 100 ? '#e53935' : ocupacion >= 70 ? '#fb8c00' : '#43a047';
+
+<article
+  [class.llena]="estaLlena"
+  [class]="{ avanzado: clase().nivel === 'avanzado', inscrita: inscrita() }">
+
+  <div class="tipo-badge">
+    @switch (clase().tipo) {
+      @case ('funcional') { <span>🏋️ Funcional</span> }
+      @case ('natacion')  { <span>🏊 Natación</span>  }
+      @case ('yoga')      { <span>🧘 Yoga</span>      }
+      @case ('spinning')  { <span>🚴 Spinning</span>  }
+    }
+  </div>
+
+  <div class="tarjeta-cuerpo">
+    <h3>{{ clase().nombre }}</h3>
+    <p class="meta">{{ clase().instructor }} &nbsp;·&nbsp; {{ clase().dia }} {{ clase().hora }}</p>
+    <p>Nivel:
+      <span class="nivel-badge nivel-{{ clase().nivel }}">{{ clase().nivel }}</span>
+    </p>
+    <p>Cupos disponibles: <strong>{{ disponibles }}</strong> / {{ clase().cupoMaximo }}</p>
+  </div>
+
+  <div class="barra-contenedor">
+    <div class="barra-relleno"
+         [style.width.%]="ocupacion"
+         [style.background-color]="colorBarra">
+    </div>
+  </div>
+
+  <div class="tarjeta-acciones">
+    @if (inscrita()) {
+      <button class="btn-cancelar" (click)="cancelar.emit(clase().id)">Cancelar</button>
+    } @else if (disponibles > 0) {
+      <button class="btn-inscribir"
+              [disabled]="limiteAlcanzado()"
+              (click)="inscribir.emit(clase().id)">
+        Inscribirme
+      </button>
+    } @else {
+      <ng-container *ngTemplateOutlet="llena" />
+    }
+  </div>
+</article>
+
+<ng-template #llena>
+  <span class="aviso-llena">🔒 Clase llena</span>
+</ng-template>

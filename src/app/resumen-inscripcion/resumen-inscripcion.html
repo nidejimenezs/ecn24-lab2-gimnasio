@@ -1,0 +1,43 @@
+<aside class="resumen">
+  <h2>Mi membresía</h2>
+
+  <div class="membresias-botones">
+    @for (m of membresias(); track m.nombre) {
+      <button [class.activa]="m.nombre === membresia().nombre"
+              (click)="cambiarMembresia.emit(m)">
+        {{ m.nombre }}
+      </button>
+    }
+  </div>
+
+  <p class="descripcion-membresia">{{ membresia().descripcion() }}</p>
+
+  <h3>Mis clases</h3>
+
+  <ng-template #fila let-c let-n="numero">
+    <p class="fila-clase">{{ n }}. {{ c.nombre }} &middot; {{ c.dia }} {{ c.hora }}</p>
+  </ng-template>
+
+  <div class="lista-horario">
+    <h4>Mañana</h4>
+    @for (c of clasesManana(); track c.id; let idx = $index) {
+      <ng-container *ngTemplateOutlet="fila; context: { $implicit: c, numero: idx + 1 }" />
+    } @empty {
+      <p class="sin-clases">Sin clases en este horario.</p>
+    }
+  </div>
+
+  <div class="lista-horario">
+    <h4>Tarde</h4>
+    @for (c of clasesTarde(); track c.id; let idx = $index) {
+      <ng-container *ngTemplateOutlet="fila; context: { $implicit: c, numero: idx + 1 }" />
+    } @empty {
+      <p class="sin-clases">Sin clases en este horario.</p>
+    }
+  </div>
+
+  <footer class="resumen-footer">
+    <p>Clases inscritas: <strong>{{ misClases().length }}</strong> de 4</p>
+    <p>Total a pagar: <strong>₡{{ costoTotal() }}</strong></p>
+  </footer>
+</aside>

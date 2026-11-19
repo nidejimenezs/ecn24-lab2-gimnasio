@@ -1,0 +1,99 @@
+article {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: opacity 0.2s;
+}
+
+article.llena {
+  opacity: 0.55;
+}
+
+article.avanzado {
+  border-color: #7b1fa2;
+  border-width: 2px;
+}
+
+article.inscrita {
+  background: #e8f5e9;
+}
+
+.tipo-badge span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.tarjeta-cuerpo h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.meta {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.nivel-badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.nivel-basico     { background: #c8e6c9; color: #2e7d32; }
+.nivel-intermedio { background: #fff9c4; color: #f57f17; }
+.nivel-avanzado   { background: #fce4ec; color: #c62828; }
+
+.barra-contenedor {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s;
+}
+
+.tarjeta-acciones {
+  margin-top: 0.5rem;
+}
+
+button {
+  padding: 0.4rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-inscribir {
+  background: #1976d2;
+  color: #fff;
+}
+
+.btn-inscribir:disabled {
+  background: #90a4ae;
+  cursor: not-allowed;
+}
+
+.btn-cancelar {
+  background: #ef5350;
+  color: #fff;
+}
+
+.aviso-llena {
+  color: #b71c1c;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
