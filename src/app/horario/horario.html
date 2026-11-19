@@ -1,0 +1,60 @@
+<section class="horario-contenedor">
+
+  <header class="horario-header">
+    <h1>Gimnasio UC &middot; Clases grupales</h1>
+
+    <div class="filtros-tipo">
+      @for (t of tiposFiltro; track t) {
+        <button [class.activo]="tipo() === t" (click)="tipo.set(t)">
+          {{ etiquetasTipo[t] }}
+        </button>
+      }
+    </div>
+
+    <div class="busqueda-row">
+      <input #buscador
+             type="text"
+             placeholder="Buscar por nombre o instructor…"
+             [value]="busqueda()"
+             (input)="busqueda.set(buscador.value)" />
+      <label class="cupo-label">
+        <input type="checkbox"
+               [checked]="soloConCupo()"
+               (change)="soloConCupo.set(!soloConCupo())" />
+        Solo con cupo
+      </label>
+    </div>
+
+    <p class="estado-filtro">
+      Mostrando <strong>{{ visibles().length }}</strong> de {{ clases().length }} clases
+      @if (llenas() > 0) {
+        &nbsp;&middot;&nbsp;
+        <span class="llenas-badge">{{ llenas() }} llena{{ llenas() === 1 ? '' : 's' }}</span>
+      }
+    </p>
+  </header>
+
+  <div class="contenido-principal">
+
+    <div class="lista-clases">
+      @for (c of visibles(); track c.id) {
+        <app-tarjeta-clase
+          [clase]="c"
+          [inscrita]="inscripciones().includes(c.id)"
+          [limiteAlcanzado]="limiteAlcanzado()"
+          (inscribir)="inscribir($event)"
+          (cancelar)="cancelar($event)" />
+      } @empty {
+        <p class="lista-vacia">Ninguna clase coincide con los filtros.</p>
+      }
+    </div>
+
+    <app-resumen-inscripcion
+      [membresias]="membresias"
+      [membresia]="membresia()"
+      [misClases]="misClases()"
+      [costoTotal]="costoTotal()"
+      (cambiarMembresia)="cambiarMembresia($event)" />
+
+  </div>
+</section>
