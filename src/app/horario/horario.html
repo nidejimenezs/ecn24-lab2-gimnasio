@@ -29,7 +29,7 @@
       Mostrando <strong>{{ visibles().length }}</strong> de {{ clases().length }} clases
       @if (llenas() > 0) {
         &nbsp;&middot;&nbsp;
-        <span class="llenas-badge">{{ llenas() }} llena{{ llenas() === 1 ? '' : 's' }}</span>
+        <span class="llenas-badge">{{ llenas() }} llena(s)</span>
       }
     </p>
   </header>
@@ -40,12 +40,12 @@
       @for (c of visibles(); track c.id) {
         <app-tarjeta-clase
           [clase]="c"
-          [inscrita]="inscripciones().includes(c.id)"
+          [inscrito]="inscripciones().includes(c.id)"
           [limiteAlcanzado]="limiteAlcanzado()"
           (inscribir)="inscribir($event)"
           (cancelar)="cancelar($event)" />
       } @empty {
-        <p class="lista-vacia">Ninguna clase coincide con los filtros.</p>
+        <p class="lista-vacia">Ninguna clase coincide con los filtros</p>
       }
     </div>
 

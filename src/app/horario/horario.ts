@@ -1,16 +1,16 @@
 import { Component, computed, signal } from '@angular/core';
 import { ClaseGrupal, TipoClase, clasesIniciales } from '../models/clase-grupal';
 import { Membresia, MembresiaBasica, MembresiaEstudiante, MembresiaPremium } from '../models/membresia';
-import { TarjetaClaseComponent } from '../tarjeta-clase/tarjeta-clase';
-import { ResumenInscripcionComponent } from '../resumen-inscripcion/resumen-inscripcion';
+import { TarjetaClase } from '../tarjeta-clase/tarjeta-clase';
+import { ResumenInscripcion } from '../resumen-inscripcion/resumen-inscripcion';
 
 @Component({
   selector: 'app-horario',
-  imports: [TarjetaClaseComponent, ResumenInscripcionComponent],
+  imports: [TarjetaClase, ResumenInscripcion],
   templateUrl: './horario.html',
   styleUrl: './horario.css'
 })
-export class HorarioComponent {
+export class Horario {
   clases         = signal<ClaseGrupal[]>(clasesIniciales);
   tipo           = signal<TipoClase | 'todas'>('todas');
   busqueda       = signal<string>('');

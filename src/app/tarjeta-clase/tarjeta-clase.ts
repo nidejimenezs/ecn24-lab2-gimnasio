@@ -8,9 +8,9 @@ import { ClaseGrupal } from '../models/clase-grupal';
   templateUrl: './tarjeta-clase.html',
   styleUrl: './tarjeta-clase.css'
 })
-export class TarjetaClaseComponent {
+export class TarjetaClase {
   clase = input.required<ClaseGrupal>();
-  inscrita = input(false);
+  inscrito = input(false);
   limiteAlcanzado = input(false);
 
   inscribir = output<number>();

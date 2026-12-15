@@ -23,7 +23,7 @@
     @for (c of clasesManana(); track c.id; let idx = $index) {
       <ng-container *ngTemplateOutlet="fila; context: { $implicit: c, numero: idx + 1 }" />
     } @empty {
-      <p class="sin-clases">Sin clases en este horario.</p>
+      <p class="sin-clases">Sin clases en este horario</p>
     }
   </div>
 
@@ -32,7 +32,7 @@
     @for (c of clasesTarde(); track c.id; let idx = $index) {
       <ng-container *ngTemplateOutlet="fila; context: { $implicit: c, numero: idx + 1 }" />
     } @empty {
-      <p class="sin-clases">Sin clases en este horario.</p>
+      <p class="sin-clases">Sin clases en este horario</p>
     }
   </div>
 

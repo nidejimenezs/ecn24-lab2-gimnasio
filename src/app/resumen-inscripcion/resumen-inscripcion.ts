@@ -9,7 +9,7 @@ import { Membresia } from '../models/membresia';
   templateUrl: './resumen-inscripcion.html',
   styleUrl: './resumen-inscripcion.css'
 })
-export class ResumenInscripcionComponent {
+export class ResumenInscripcion {
   membresias = input.required<Membresia[]>();
   membresia  = input.required<Membresia>();
   misClases  = input.required<ClaseGrupal[]>();
