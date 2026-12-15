@@ -21,7 +21,7 @@ La aplicación queda disponible en `http://localhost:4200`.
 
 ### 1. Vista inicial
 
-Muestra las 8 clases al cargar. "Natación técnica" y "Yoga flow" aparecen llenas con el aviso de la plantilla `#llena`. El contador indica **2 llenas**.
+Muestra las 8 clases al cargar. "Natación técnica" y "Yoga flow" aparecen llenas con el aviso de la plantilla `#llena`. El contador indica **2 llena(s)**.
 
 ![Vista inicial](screenshots/captura1-vista-inicial.jpg)
 
@@ -51,7 +51,7 @@ Usar `push` modifica el arreglo directamente (mutación), por lo que Angular Sig
 
 ### (b) ¿Para qué sirve `track c.id` en `@for`?
 
-Le indica a Angular qué propiedad identifica de forma única cada elemento de la lista. Con eso puede reutilizar los nodos del DOM existentes cuando el arreglo cambia (por ejemplo al inscribirse o cancelar), en lugar de destruirlos y recrearlos todos. Sin `track` usaría la identidad del objeto (`===`), y como `update` siempre crea nuevos objetos con spread (`{ ...c }`), Angular recrearía cada tarjeta en cada cambio.
+Le indica a Angular qué propiedad identifica de forma única cada elemento de la lista. Con eso puede reutilizar los nodos del DOM existentes cuando el arreglo cambia (por ejemplo al inscribirse o cancelar), en lugar de destruirlos y recrearlos todos. En `@for` es obligatorio escribirlo. Si en su lugar usara `track c` (el objeto completo), como `update` crea un objeto nuevo con spread (`{ ...c }`) para la clase que cambió, Angular no lo reconocería y volvería a crear esa tarjeta.
 
 ### (c) ¿Qué ventaja tuvo usar una clase abstracta en las membresías?
 
